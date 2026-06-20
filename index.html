@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Astrid Planner · Completo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f3f0;
+      min-height: 100vh;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      transition: background 0.3s, color 0.3s;
+    }
+    .container {
+      max-width: 1300px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.60);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 3.5rem;
+      padding: 2.5rem 2.8rem;
+      box-shadow: 0 30px 60px -20px rgba(0,0,0,0.25), inset 0 1px 2px rgba(255,255,255,0.7);
+      border: 1px solid rgba(255,255,255,0.5);
+      transition: all 0.3s;
+    }
+    /* ===== TOPO EDITÁVEL ===== */
+    .topo {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      gap: 1rem;
+    }
+    .topo-left {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .topo h1 {
+      font-size: 2.4rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      background: linear-gradient(145deg, #1e1a1a, #3d3535);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.3s;
+    }
+    .topo h1 i {
+      background: #d9c7b0;
+      padding: 0.3rem 0.6rem;
+      border-radius: 60px;
+      font-size: 1.6rem;
+      color: #2b2420;
+      -webkit-text-fill-color: #2b2420;
+      background: #e7dbcf;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+    }
+    .topo .edit-title-btn {
+      background: transparent;
+      border: 1px solid rgba(200,180,165,0.3);
+      border-radius: 60px;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.8rem;
+      color: #7a6858;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .topo .edit-title-btn:hover { background: rgba(200,180,165,0.2); }
+    .topo-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .clock-date {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(235,225,215,0.4);
+      padding: 0.3rem 1.2rem;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,245,235,0.4);
+      font-size: 0.95rem;
+      color: #4d3d33;
+    }
+    .clock-date .time { font-weight: 600; font-size: 1.1rem; }
+    .clock-date .date { font-weight: 400; opacity: 0.8; }
+    .clock-date i { color: #b3957a; }
+
+    /* ===== PERSONALIZAÇÃO ===== */
+    .customization-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(245,238,230,0.3);
+      padding: 0.5rem 1rem;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,245,235,0.3);
+      margin-bottom: 1.5rem;
+    }
+    .customization-bar label {
+      font-size: 0.8rem;
+      color: #6b5d51;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .customization-bar select, .customization-bar input[type="color"] {
+      background: rgba(255,249,244,0.5);
+      border: 1px solid rgba(200,180,165,0.2);
+      border-radius: 40px;
+      padding: 0.2rem 0.8rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      color: #2d241e;
+      outline: none;
+      cursor: pointer;
+      height: 32px;
+    }
+    .customization-bar input[type="color"] { width: 32px; padding: 2px; border-radius: 50%; }
+    .customization-bar select { min-width: 100px; }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: rgba(255,249,244,0.6);
+      backdrop-filter: blur(6px);
+      border-radius: 2.2rem;
+      padding: 1.8rem 1.2rem 1.6rem;
+      box-shadow: 0 6px 18px rgba(90,70,55,0.06), inset 0 1px 0 rgba(255,255,255,0.8);
+      border: 1px solid rgba(255,245,235,0.6);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: default;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .card:hover { transform: translateY(-6px); background: rgba(255,249,244,0.8); border-color: rgba(215,190,170,0.5); box-shadow: 0 16px 30px -10px rgba(80,60,45,0.15); }
+    .card h3 { font-size: 1.2rem; font-weight: 600; color: #2d241e; display: flex; align-items: center; gap: 0.6rem; letter-spacing: -0.2px; }
+    .card h3 i { font-size: 1.2rem; color: #8b7766; opacity: 0.7; }
+    .card p { font-size: 0.9rem; color: #6b5d51; font-weight: 400; background: rgba(220,205,190,0.15); padding: 0.2rem 0.9rem; border-radius: 40px; margin-top: 0.2rem; }
+
+    /* ===== CHECKLIST ===== */
+    .checklist-area {
+      background: rgba(245, 238, 230, 0.4);
+      backdrop-filter: blur(6px);
+      border-radius: 2.5rem;
+      padding: 1.8rem 2rem;
+      margin: 1.8rem 0 1.8rem;
+      border: 1px solid rgba(255, 245, 235, 0.6);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+    .checklist-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .checklist-header h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #2d241e;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .checklist-header h2 i { color: #b3957a; }
+    .input-group {
+      display: flex;
+      flex: 1 1 300px;
+      gap: 0.6rem;
+      background: rgba(255, 249, 244, 0.5);
+      border-radius: 60px;
+      padding: 0.3rem;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(215, 190, 170, 0.2);
+    }
+    .input-group textarea {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 0.7rem 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      resize: vertical;
+      min-height: 48px;
+      max-height: 100px;
+      outline: none;
+      color: #2d241e;
+      border-radius: 60px;
+    }
+    .input-group textarea::placeholder { color: #9a8a7c; font-weight: 300; }
+    .input-group button {
+      background: #dccfc2;
+      border: none;
+      border-radius: 60px;
+      padding: 0 1.8rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      color: #2b2420;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255,245,235,0.3);
+    }
+    .input-group button:hover { background: #ccb9a8; transform: scale(1.02); }
+    .input-group button:active { transform: scale(0.96); }
+    .checklist-output {
+      background: rgba(255, 249, 244, 0.3);
+      border-radius: 2rem;
+      padding: 1.5rem 1.8rem;
+      min-height: 80px;
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(255, 245, 235, 0.3);
+    }
+    .checklist-output .empty-message { color: #9a8a7c; font-style: italic; display: flex; align-items: center; gap: 0.6rem; font-weight: 300; }
+    .checklist-output ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+    .checklist-output li { display: flex; align-items: center; gap: 0.8rem; font-size: 1rem; color: #2d241e; padding: 0.4rem 0.6rem; border-radius: 40px; background: rgba(255,245,235,0.2); border-bottom: 1px solid rgba(215,190,170,0.05); }
+    .checklist-output li:hover { background: rgba(235,225,215,0.3); }
+    .checklist-output li input[type="checkbox"] { width: 18px; height: 18px; accent-color: #b3957a; cursor: pointer; flex-shrink: 0; }
+    .checklist-output li label { flex: 1; cursor: pointer; padding: 0.2rem 0; font-weight: 400; word-break: break-word; }
+    .checklist-output li input[type="checkbox"]:checked + label { text-decoration: line-through; opacity: 0.55; color: #6b5d51; }
+    .checklist-output .task-number { font-weight: 300; color: #a28d7a; font-size: 0.75rem; min-width: 22px; text-align: right; opacity: 0.6; }
+    .clear-checklist { background: transparent; border: 1px solid rgba(180,150,130,0.2); padding: 0.25rem 1.2rem; border-radius: 40px; font-size: 0.8rem; color: #7a6858; cursor: pointer; transition: all 0.2s; font-family: 'Inter', sans-serif; margin-top: 0.6rem; }
+    .clear-checklist:hover { background: rgba(200,180,165,0.2); border-color: #b3957a; color: #3d2c20; }
+
+    /* ===== LEMBRETES ===== */
+    .bills-area {
+      background: rgba(245, 238, 230, 0.4);
+      backdrop-filter: blur(6px);
+      border-radius: 2.5rem;
+      padding: 1.8rem 2rem;
+      margin: 1.8rem 0 2rem;
+      border: 1px solid rgba(255, 245, 235, 0.6);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+    .bills-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .bills-header h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #2d241e;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .bills-header h2 i { color: #b3957a; }
+    .bills-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      background: rgba(255,249,244,0.4);
+      padding: 0.6rem 1rem;
+      border-radius: 60px;
+      border: 1px solid rgba(215,190,170,0.15);
+    }
+    .bills-form input, .bills-form select {
+      background: transparent;
+      border: none;
+      padding: 0.5rem 0.8rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: #2d241e;
+      outline: none;
+      border-radius: 40px;
+      min-width: 120px;
+    }
+    .bills-form input::placeholder { color: #9a8a7c; font-weight: 300; }
+    .bills-form input[type="date"] { min-width: 140px; color: #4d3d33; }
+    .bills-form select { min-width: 100px; cursor: pointer; color: #4d3d33; background: rgba(255,249,244,0.2); }
+    .bills-form button {
+      background: #dccfc2;
+      border: none;
+      border-radius: 60px;
+      padding: 0.5rem 1.5rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      color: #2b2420;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255,245,235,0.3);
+      white-space: nowrap;
+    }
+    .bills-form button:hover { background: #ccb9a8; transform: scale(1.02); }
+    .bills-list { margin-top: 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .bill-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255,249,244,0.3);
+      padding: 0.8rem 1.2rem;
+      border-radius: 60px;
+      border-left: 4px solid #b3957a;
+      transition: all 0.2s;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .bill-item:hover { background: rgba(255,249,244,0.6); }
+    .bill-info { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; flex: 1; }
+    .bill-name { font-weight: 500; color: #2d241e; }
+    .bill-category { font-size: 0.8rem; background: rgba(200,180,165,0.2); padding: 0.1rem 0.8rem; border-radius: 40px; color: #6b5d51; }
+    .bill-value { font-weight: 600; color: #4d3d33; }
+    .bill-date { font-size: 0.85rem; color: #7a6858; display: flex; align-items: center; gap: 0.4rem; }
+    .bill-status { font-size: 0.75rem; padding: 0.2rem 0.8rem; border-radius: 40px; font-weight: 500; }
+    .status-pending { background: #f5e6d6; color: #8a6b55; }
+    .status-due { background: #f5d6d6; color: #b35a4a; animation: pulse-alert 1.5s infinite; }
+    .status-paid { background: #d6e8d6; color: #3a7a4a; }
+    @keyframes pulse-alert { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+    .bill-actions { display: flex; gap: 0.4rem; }
+    .bill-actions button { background: transparent; border: none; cursor: pointer; padding: 0.2rem 0.6rem; border-radius: 40px; transition: all 0.2s; color: #7a6858; font-size: 0.9rem; }
+    .bill-actions button:hover { background: rgba(200,180,165,0.3); color: #3d2c20; }
+    .btn-pay { color: #3a7a4a !important; }
+    .btn-pay:hover { background: rgba(58,122,74,0.1) !important; }
+    .btn-delete { color: #b35a4a !important; }
+    .btn-delete:hover { background: rgba(179,90,74,0.1) !important; }
+    .empty-bills { color: #9a8a7c; font-style: italic; padding: 1rem 0; display: flex; align-items: center; gap: 0.6rem; }
+
+    /* ===== MENU ===== */
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 1.2rem;
+      padding: 0.8rem 0.4rem;
+      border-top: 1px solid rgba(200, 185, 170, 0.25);
+    }
+    .menu button {
+      background: rgba(245,238,230,0.5);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,245,235,0.5);
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #3b322b;
+      transition: all 0.2s;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .menu button:hover { background: #e7dbcf; border-color: #ccb9a8; transform: scale(1.02); box-shadow: 0 8px 18px -10px rgba(70,50,35,0.2); }
+    .menu button:active { transform: scale(0.96); background: #dccfc2; }
+
+    /* ===== FONTES ===== */
+    .font-small { font-size: 0.85rem; }
+    .font-medium { font-size: 1rem; }
+    .font-large { font-size: 1.15rem; }
+    .font-small .card h3, .font-small .bills-header h2, .font-small .checklist-header h2 { font-size: 1rem; }
+    .font-large .card h3, .font-large .bills-header h2, .font-large .checklist-header h2 { font-size: 1.5rem; }
+    .font-large .topo h1 { font-size: 2.8rem; }
+
+    @media (max-width: 700px) {
+      .container { padding: 1.8rem 1.5rem; border-radius: 2.5rem; }
+      .topo { flex-direction: column; align-items: stretch; }
+      .topo-right { justify-content: space-between; }
+      .clock-date { flex: 1; justify-content: center; }
+      .customization-bar { flex-wrap: wrap; justify-content: center; }
+      .checklist-area, .bills-area { padding: 1.2rem; }
+      .input-group { flex-wrap: wrap; background: transparent; border: none; padding: 0; }
+      .input-group textarea { background: rgba(255,249,244,0.5); border-radius: 40px; }
+      .input-group button { width: 100%; justify-content: center; padding: 0.8rem; }
+      .bills-form { flex-direction: column; align-items: stretch; background: transparent; border: none; padding: 0; }
+      .bills-form input, .bills-form select, .bills-form button { width: 100%; background: rgba(255,249,244,0.5); }
+      .bill-item { flex-direction: column; align-items: stretch; }
+      .bill-info { flex-wrap: wrap; }
+      .dashboard { grid-template-columns: repeat(auto-fit, minmax(130px,1fr)); gap: 1rem; }
+      .menu button { padding: 0.5rem 1.2rem; font-size: 0.85rem; flex: 1 0 auto; justify-content: center; }
+    }
+    @media (max-width: 480px) {
+      .container { padding: 1.2rem; border-radius: 2rem; }
+      .dashboard { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container" id="appContainer">
+
+  <!-- ===== TOPO COM RELÓGIO E EDIÇÃO ===== -->
+  <header class="topo">
+    <div class="topo-left">
+      <h1 id="mainTitle"><i class="fas fa-star" style="background:transparent; padding:0; font-size:1.8rem; box-shadow:none; -webkit-text-fill-color:#b3957a; color:#b3957a;"></i> Astrid Planner</h1>
+      <button class="edit-title-btn" id="editTitleBtn"><i class="fas fa-pen"></i> Editar</button>
+    </div>
+    <div class="topo-right">
+      <div class="clock-date">
+        <i class="fas fa-clock"></i>
+        <span class="time" id="clockDisplay">00:00:00</span>
+        <span style="opacity:0.3;">|</span>
+        <i class="fas fa-calendar-day"></i>
+        <span class="date" id="dateDisplay">00/00/0000</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== BARRA DE PERSONALIZAÇÃO ===== -->
+  <div class="customization-bar">
+    <label><i class="fas fa-palette"></i> Fundo:</label>
+    <input type="color" id="bgColorPicker" value="#f5f3f0" />
+    <label><i class="fas fa-font"></i> Fonte:</label>
+    <select id="fontSizeSelect">
+      <option value="font-small">Pequena</option>
+      <option value="font-medium" selected>Média</option>
+      <option value="font-large">Grande</option>
+    </select>
+    <label><i class="fas fa-paint-brush"></i> Destaque:</label>
+    <input type="color" id="accentColorPicker" value="#b3957a" />
+  </div>
+
+  <!-- ===== DASHBOARD ===== -->
+  <section class="dashboard">
+    <div class="card"><h3><i class="fas fa-calendar-check"></i> Agenda</h3><p>Compromissos da semana</p></div>
+    <div class="card"><h3><i class="fas fa-clipboard-list"></i> Checklist</h3><p>Tarefas pendentes</p></div>
+    <div class="card"><h3><i class="fas fa-pen-fancy"></i> Notas</h3><p>Anotações rápidas</p></div>
+    <div class="card"><h3><i class="fas fa-seedling"></i> Hábitos</h3><p>Controle diário</p></div>
+    <div class="card"><h3><i class="fas fa-bullseye"></i> Metas</h3><p>Objetivos do mês</p></div>
+    <div class="card"><h3><i class="fas fa-coins"></i> Financeiro</h3><p>Entradas e saídas</p></div>
+    <div class="card"><h3><i class="fas fa-bible"></i> Estudo Bíblico</h3><p>Mensagens e revelações</p></div>
+  </section>
+
+  <!-- ===== CHECKLIST ===== -->
+  <div class="checklist-area">
+    <div class="checklist-header">
+      <h2><i class="fas fa-robot"></i> Checklist inteligente</h2>
+      <span style="font-size:0.8rem; color:#7a6858; background:rgba(200,180,165,0.15); padding:0.2rem 1rem; border-radius:40px;"><i class="fas fa-microphone" style="margin-right:0.4rem;"></i> Copie do ChatGPT</span>
+    </div>
+    <div class="input-group">
+      <textarea id="taskInput" placeholder='Cole aqui o texto do ChatGPT (ex: "1. Estudar 2. Comprar pão 3. Ler")' rows="1"></textarea>
+      <button id="generateChecklistBtn"><i class="fas fa-magic"></i> Gerar checklist</button>
+    </div>
+    <div class="checklist-output" id="checklistOutput">
+      <div class="empty-message"><i class="fas fa-circle-plus"></i> Cole um texto acima e clique em "Gerar checklist"</div>
+    </div>
+    <button class="clear-checklist" id="clearChecklistBtn"><i class="fas fa-trash-alt" style="margin-right:0.4rem;"></i> Limpar checklist</button>
+  </div>
+
+  <!-- ===== LEMBRETES DE CONTAS ===== -->
+  <div class="bills-area">
+    <div class="bills-header">
+      <h2><i class="fas fa-file-invoice-dollar"></i> Lembretes de contas</h2>
+      <span style="font-size:0.75rem; color:#7a6858; background:rgba(200,180,165,0.15); padding:0.2rem 1rem; border-radius:40px;">
+        <i class="fas fa-bell" style="margin-right:0.3rem;"></i> Alertas automáticos
+      </span>
+    </div>
+    <div class="bills-form">
+      <input type="text" id="billName" placeholder="Nome da conta" />
+      <select id="billCategory">
+        <option value="Água">Água</option><option value="Luz">Luz</option>
+        <option value="Telefone">Telefone</option><option value="Internet">Internet</option>
+        <option value="Aluguel">Aluguel</option><option value="Cartão">Cartão</opti
